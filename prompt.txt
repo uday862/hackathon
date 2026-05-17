@@ -1,0 +1,255 @@
+Build a modern MERN stack authentication system with a futuristic fintech UI design similar to premium AI-powered dashboard applications.
+
+The project should only include:
+- Login Page
+- Signup Page
+- User Dashboard
+- Admin Dashboard
+- Authentication Backend
+
+Do NOT include:
+- Charts
+- Analytics
+- Fake transactions
+- Tables
+- AI models
+- Financial data
+
+====================================================
+TECH STACK
+====================================================
+
+Frontend:
+- React.js + Vite
+- Tailwind CSS
+- React Router DOM
+- Axios
+
+Backend:
+- Node.js
+- Express.js
+- MongoDB
+- JWT Authentication
+- bcryptjs
+- Nodemailer for OTP emails
+
+====================================================
+AUTHENTICATION FEATURES
+====================================================
+
+1. Manual Login
+2. Manual Signup
+3. Google Authentication Button UI
+4. JWT Authentication
+5. Protected Routes
+6. Role-based Authentication
+7. Admin Secret Code Verification
+8. OTP Verification for Admin Login
+
+====================================================
+IMPORTANT ADMIN SECURITY LOGIC
+====================================================
+
+Normal users can signup directly.
+
+Admin accounts CANNOT be created normally.
+
+To create an admin account:
+- User must enter a special admin secret code:
+  
+ADMIN_SECRET_CODE = "code123"
+
+If the code is correct:
+- Allow admin account creation
+- Store role as "admin"
+
+If code is wrong:
+- Show:
+  "Invalid Admin Secret Code"
+
+====================================================
+ADMIN LOGIN OTP FLOW
+====================================================
+
+After admin enters:
+- Email
+- Password
+
+Backend should:
+1. Verify credentials
+2. Generate 6-digit OTP
+3. Send OTP to admin email using Nodemailer
+4. Redirect admin to OTP verification page
+5. Admin enters OTP
+6. Verify OTP
+7. If correct:
+   - Generate JWT token
+   - Login success
+   - Redirect to Admin Dashboard
+
+OTP Features:
+- 6-digit OTP
+- Expire in 5 minutes
+- Stored temporarily in backend
+- Error handling for invalid OTP
+
+====================================================
+USER FLOW
+====================================================
+
+User Signup
+   ↓
+Login
+   ↓
+JWT Generated
+   ↓
+Redirect to User Dashboard
+
+====================================================
+ADMIN FLOW
+====================================================
+
+Admin Signup
+   ↓
+Enter Admin Secret Code
+   ↓
+Account Created as Admin
+   ↓
+Admin Login
+   ↓
+Email + Password Verification
+   ↓
+Generate OTP
+   ↓
+Send OTP to Email
+   ↓
+OTP Verification
+   ↓
+JWT Generated
+   ↓
+Redirect to Admin Dashboard
+
+====================================================
+UI REQUIREMENTS
+====================================================
+
+Design should look premium and futuristic.
+
+Theme:
+- Dark mode
+- Blue/purple neon gradients
+- Glassmorphism
+- Soft glow effects
+- Modern fintech SaaS style
+- Smooth hover animations
+- Responsive design
+
+Login Page:
+- Split-screen design
+- Left side branding/info
+- Right side login form
+- Gradient login button
+- Google login button
+- Forgot password UI
+
+Signup Page:
+- Beautiful signup card
+- Name
+- Email
+- Password
+- Role selector
+- Admin secret code field (only shown if admin selected)
+
+OTP Page:
+- Modern OTP verification UI
+- 6 input boxes
+- Timer countdown
+- Resend OTP button
+
+====================================================
+DASHBOARDS
+====================================================
+
+User Dashboard:
+- Sidebar
+- Navbar
+- Welcome User message only
+
+Admin Dashboard:
+- Sidebar
+- Navbar
+- Welcome Admin message only
+
+Do NOT include analytics or data yet.
+
+====================================================
+BACKEND STRUCTURE
+====================================================
+
+server/
+│
+├── config/
+├── controllers/
+├── middleware/
+├── models/
+├── routes/
+├── utils/
+├── .env
+├── server.js
+
+====================================================
+DATABASE MODEL
+====================================================
+
+User Schema:
+- name
+- email
+- password
+- role
+- otp
+- otpExpire
+- createdAt
+
+====================================================
+API ROUTES
+====================================================
+
+POST /api/auth/signup
+POST /api/auth/login
+POST /api/auth/verify-otp
+POST /api/auth/resend-otp
+
+====================================================
+ENV VARIABLES
+====================================================
+
+PORT=5000
+MONGO_URI=
+JWT_SECRET=
+EMAIL_USER=
+EMAIL_PASS=
+ADMIN_SECRET_CODE=code123
+
+====================================================
+FINAL REQUIREMENTS
+====================================================
+
+Generate:
+- Complete frontend code
+- Complete backend code
+- Login UI
+- Signup UI
+- OTP verification page
+- User dashboard
+- Admin dashboard
+- JWT authentication
+- OTP email logic
+- Nodemailer integration
+- MongoDB models
+- Protected routes
+- Role-based authentication
+- Admin secret code validation
+- Clean folder structure
+- Modern reusable UI
+
+The project should be hackathon-ready and easy to extend later with AI modules, analytics, fraud detection, or trading systems.
